@@ -76,7 +76,7 @@ These screens load web content inside the Flutter app via WebView:
 
 - Privacy policy URL: `https://web.blood-synergy.com/privacy-policy`
 - Account deletion: Profile → **Delete account**
-- No in-app purchases / subscriptions in the iOS app
+- Home and Chatbot subscription purchase flow is under development; see `SUBSCRIPTION_SETUP.md` for the required store products and backend verification before release
 - Declared as **not** a regulated medical device (educational / wellness tracking)
 - Camera / photo library access: optional profile photo & lab image upload only
 

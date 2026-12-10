@@ -15,6 +15,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:url_launcher/url_launcher.dart';
+import 'dart:io';
 import 'package:http/http.dart' show Client;
 import 'dart:convert';
 
@@ -41,6 +43,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     MenuItem(title: 'Change Password', tag: 4),
     MenuItem(title: 'Terms and Conditions', tag: 5),
     MenuItem(title: 'Privacy Policy', tag: 6),
+    MenuItem(title: 'Manage Subscription', tag: 9),
     MenuItem(title: 'Delete account', tag: 7),
   ];
 
@@ -49,11 +52,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
       case 1:
         print('Action for: ${item.title}');
         // TODO: Navigate to edit profile screen
-        AppNavigator.navigateToEditProfile(context, (_){
+        AppNavigator.navigateToEditProfile(context, (_) {
           WidgetsBinding.instance.addPostFrameCallback((_) {
             setState(() {});
           });
- 
         });
         break;
       case 2:
@@ -61,27 +63,26 @@ class _ProfileScreenState extends State<ProfileScreen> {
         break;
       case 3:
         print('Action for: ${item.title}');
-         AppNavigator.navigateToFAQs(context);
+        AppNavigator.navigateToFAQs(context);
         //Constants.launchURL('https://bloodsynergybackend.trangotech.dev/faqs');
 
         break;
       case 4:
         print('Action for: ${item.title}');
         // AppNavigator.navigateToChangePassword(context, shouldReplace: false);
-        AppNavigator.navigateToChangePassword( context,shouldReplace: false);
+        AppNavigator.navigateToChangePassword(context, shouldReplace: false);
         break;
       case 5:
         print('Action for: ${item.title}');
         // AppNavigator.navigateToTermsCondition(context);
-        AppNavigator.navigateToTermsCondition( context);
+        AppNavigator.navigateToTermsCondition(context);
 
         break;
       case 6:
         print('Action for: ${item.title}');
         // Constants.launchURL(
         //     'https://bloodsynergybackend.trangotech.dev/privacy-policy');
-                    AppNavigator.navigateToPrivacyPolicy( context);
-
+        AppNavigator.navigateToPrivacyPolicy(context);
 
         break;
       case 7:
@@ -92,6 +93,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
         Navigator.push(
           context,
           MaterialPageRoute(builder: (_) => const SourcesCitationsScreen()),
+        );
+        break;
+      case 9:
+        launchUrl(
+          Uri.parse(Platform.isIOS
+              ? 'https://apps.apple.com/account/subscriptions'
+              : 'https://play.google.com/store/account/subscriptions'),
+          mode: LaunchMode.externalApplication,
         );
         break;
       default:
@@ -133,7 +142,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
               },
               child: Text(
                 'Cancel',
-                style: appTextTheme.gilorySemiBold16Black.copyWith(color: Colors.grey),
+                style: appTextTheme.gilorySemiBold16Black
+                    .copyWith(color: Colors.grey),
               ),
             ),
             TextButton(
@@ -143,7 +153,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
               },
               child: Text(
                 'Delete',
-                style: appTextTheme.gilorySemiBold16Black.copyWith(color: Colors.red),
+                style: appTextTheme.gilorySemiBold16Black
+                    .copyWith(color: Colors.red),
               ),
             ),
           ],
@@ -172,7 +183,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
       }
     } catch (error) {
       EasyLoading.dismiss();
-      AppLoader.showSnackbar(context, 'An error occurred while deleting account', false);
+      AppLoader.showSnackbar(
+          context, 'An error occurred while deleting account', false);
     }
   }
 
@@ -180,12 +192,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
     try {
       // Update the user's notification status locally
       final currentUser = AppStateManagerState.shared.UserData!;
-      
+
       // Create a new Settings object with updated pushNotification value
       final updatedSettings = Settings(
         pushNotification: status,
       );
-      
+
       // Create a new CurrentUser object with updated settings
       final updatedUser = CurrentUser(
         id: currentUser.id,
@@ -211,31 +223,29 @@ class _ProfileScreenState extends State<ProfileScreen> {
         deletedAt: currentUser.deletedAt,
         settings: updatedSettings,
       );
-      
+
       // Update AppStateManager
       AppStateManagerState.shared.UserData = updatedUser;
-      
+
       // Persist updated user data to preferences
       final userJson = jsonEncode(updatedUser.toJson());
       UserPref.persistUserData(userJson);
-      
+
       // Update DashboardCubit user reference
       context.read<DashboardCubit>().user = updatedUser;
       AppLoader.showSnackbar(context, 'Notification settings updated', true);
-      
+
       print('Notification status updated successfully to: $status');
-      
- 
-      
     } catch (error) {
       print('Error updating notification status: $error');
-      AppLoader.showSnackbar(context, 'Failed to update notification settings', false);
+      AppLoader.showSnackbar(
+          context, 'Failed to update notification settings', false);
     }
   }
 
   @override
   Widget build(BuildContext context) {
-         context.read<DashboardCubit>().user = AppStateManagerState.shared.UserData!;
+    context.read<DashboardCubit>().user = AppStateManagerState.shared.UserData!;
 
     var user = context.read<DashboardCubit>().user;
 

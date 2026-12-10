@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:blood_synergy_app/subscription/subscription_service.dart';
 
 import 'views/screens/splash/spalshScreen.dart';
 
@@ -11,10 +12,10 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await dotenv.load(fileName: '.env');
   await UserPref.initPrefs();
+  SubscriptionService.instance.start();
 
   final view = WidgetsBinding.instance.platformDispatcher.views.first;
-  final shortestSide =
-      MediaQueryData.fromView(view).size.shortestSide;
+  final shortestSide = MediaQueryData.fromView(view).size.shortestSide;
   final isTablet = shortestSide >= 600;
 
   // Phones stay portrait; iPad can use portrait + landscape for readability.
@@ -85,7 +86,6 @@ class MyApp extends StatelessWidget {
                   primarySwatch: Colors.blue,
                   primaryColor: Colors.green,
                   visualDensity: VisualDensity.adaptivePlatformDensity),
-
               home: const splashScreen(),
             ),
           );

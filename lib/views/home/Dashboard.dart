@@ -3,6 +3,7 @@ import 'package:blood_synergy_app/views/home/homeScreen.dart';
 import 'package:blood_synergy_app/views/screens/Find%20Doctor/findDoctors.dart';
 import 'package:blood_synergy_app/views/screens/PorfileScreen/ProfileScreen.dart';
 import 'package:blood_synergy_app/views/screens/Supplement/supplements_screen.dart';
+import 'package:blood_synergy_app/subscription/subscription_gate.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -21,11 +22,12 @@ extension Screens on TabScreens {
   Widget get screen {
     switch (this) {
       case TabScreens.Home:
-        return BlocProvider(
+        return SubscriptionGate(
+            child: BlocProvider(
           create: (context) =>
               HomeCubit(HomeRepository(NetworkClient(Client(), dio: Dio()))),
           child: HomeScreen(),
-        );
+        ));
       case TabScreens.Wellness:
         return const SupplementsScreen();
       case TabScreens.findDoctor:

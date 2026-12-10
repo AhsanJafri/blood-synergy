@@ -42,7 +42,7 @@ class FaqsScreen extends StatelessWidget {
     {
       'title': 'Are there in-app purchases?',
       'description':
-          'No. Blood Synergy does not sell digital goods, subscriptions, or unlockable features through the iOS app.',
+          'Home and Chatbot require a monthly subscription. Eligible new subscribers can receive a 7-day free trial; after the trial, the subscription renews monthly at the price shown by Apple or Google. You can cancel in your store account and restore purchases in the app.',
     },
   ];
 

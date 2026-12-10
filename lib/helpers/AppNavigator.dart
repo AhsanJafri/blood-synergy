@@ -14,6 +14,7 @@ import 'package:blood_synergy_app/Repositories/ReportsRepository.dart';
 import 'package:blood_synergy_app/network_helpers/network.dart';
 import 'package:blood_synergy_app/views/Recommendation/RecommendationScreen.dart';
 import 'package:blood_synergy_app/views/chatbot/chatbot_screen.dart';
+import 'package:blood_synergy_app/subscription/subscription_gate.dart';
 import 'package:blood_synergy_app/views/home/Dashboard.dart';
 import 'package:blood_synergy_app/views/home/homeScreen.dart';
 import 'package:blood_synergy_app/views/lipidForm/lipidTestForm.dart';
@@ -44,7 +45,8 @@ class AppNavigator {
       MaterialPageRoute(
           builder: (context) => BlocProvider(
                 create: (context) => LoginCubit(AuthenticationRepository(
-                    NetworkClient(Client(), dio: NetworkClient.createConfiguredDio()))),
+                    NetworkClient(Client(),
+                        dio: NetworkClient.createConfiguredDio()))),
                 child: loginScreen(),
               )),
       (route) => false,
@@ -73,7 +75,8 @@ class AppNavigator {
       MaterialPageRoute(
           builder: (context) => BlocProvider(
                 create: (context) => SignupCubit(AuthenticationRepository(
-                    NetworkClient(Client(), dio: NetworkClient.createConfiguredDio()))),
+                    NetworkClient(Client(),
+                        dio: NetworkClient.createConfiguredDio()))),
                 child: signUpScreen(),
               )),
     );
@@ -101,6 +104,7 @@ class AppNavigator {
           builder: (context) => Termscondition(fromSignup: fromSignup)),
     );
   }
+
   static void navigateToDocDetail(BuildContext context) {
     Navigator.push(
       context,
@@ -116,9 +120,9 @@ class AppNavigator {
         context,
         MaterialPageRoute(
           builder: (context) => BlocProvider(
-            create: (context) => SignupCubit(
-                AuthenticationRepository(NetworkClient(
-                    Client(), dio: NetworkClient.createConfiguredDio()))),
+            create: (context) => SignupCubit(AuthenticationRepository(
+                NetworkClient(Client(),
+                    dio: NetworkClient.createConfiguredDio()))),
             child: otpVerificationScreen(phone, forgotPassword),
           ),
         ),
@@ -179,10 +183,12 @@ class AppNavigator {
       );
     }
   }
-    static void navigateToChatBot(BuildContext context) {
+
+  static void navigateToChatBot(BuildContext context) {
     Navigator.push(
       context,
-      MaterialPageRoute(builder: (context) => ChatbotScreen()),
+      MaterialPageRoute(
+          builder: (context) => const SubscriptionGate(child: ChatbotScreen())),
     );
   }
 
@@ -207,7 +213,7 @@ class AppNavigator {
           builder: (context) => BlocProvider(
                 create: (context) => HomeCubit(
                     HomeRepository(NetworkClient(Client(), dio: Dio()))),
-                child: HomeScreen(),
+                child: SubscriptionGate(child: HomeScreen()),
               )),
       (route) => false,
     );
@@ -224,12 +230,12 @@ class AppNavigator {
       (route) => false,
     );
   }
-    static void navigateToDisclaimer(BuildContext context) {
+
+  static void navigateToDisclaimer(BuildContext context) {
     Navigator.push(
       context,
-      MaterialPageRoute(
-          builder: (context) => DisclaimerScreen()),
-     );
+      MaterialPageRoute(builder: (context) => DisclaimerScreen()),
+    );
   }
 
   static void navigateToLipidPanel(
@@ -291,7 +297,8 @@ class AppNavigator {
         });
   }
 
-  static void navigateToEditProfile(BuildContext context, Function(dynamic) onValue) {
+  static void navigateToEditProfile(
+      BuildContext context, Function(dynamic) onValue) {
     Navigator.push(
       context,
       MaterialPageRoute(
