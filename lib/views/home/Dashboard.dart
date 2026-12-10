@@ -2,6 +2,7 @@ import 'package:blood_synergy_app/Cubits/DashboardCubit/dashboard_cubit.dart';
 import 'package:blood_synergy_app/views/home/homeScreen.dart';
 import 'package:blood_synergy_app/views/screens/Find%20Doctor/findDoctors.dart';
 import 'package:blood_synergy_app/views/screens/PorfileScreen/ProfileScreen.dart';
+import 'package:blood_synergy_app/views/screens/Supplement/supplements_screen.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -14,7 +15,7 @@ import '../../Repositories/HomeRepository.dart';
 import '../../helpers/Constants.dart';
 import '../../network_helpers/network.dart';
 
-enum TabScreens { Home, findDoctor, Profile }
+enum TabScreens { Home, Wellness, findDoctor, Profile }
 
 extension Screens on TabScreens {
   Widget get screen {
@@ -25,6 +26,8 @@ extension Screens on TabScreens {
               HomeCubit(HomeRepository(NetworkClient(Client(), dio: Dio()))),
           child: HomeScreen(),
         );
+      case TabScreens.Wellness:
+        return const SupplementsScreen();
       case TabScreens.findDoctor:
         return FindDoctorScreen();
       case TabScreens.Profile:
@@ -36,6 +39,8 @@ extension Screens on TabScreens {
     switch (this) {
       case TabScreens.Home:
         return 'Explore Feeds';
+      case TabScreens.Wellness:
+        return 'Wellness';
       case TabScreens.findDoctor:
         return 'Explore Venue';
       case TabScreens.Profile:
@@ -47,10 +52,12 @@ extension Screens on TabScreens {
     switch (this) {
       case TabScreens.Home:
         return 0;
-      case TabScreens.findDoctor:
+      case TabScreens.Wellness:
         return 1;
-      case TabScreens.Profile:
+      case TabScreens.findDoctor:
         return 2;
+      case TabScreens.Profile:
+        return 3;
     }
   }
 }
@@ -105,8 +112,21 @@ class Dashboard extends StatelessWidget {
                     icon: Padding(
                       padding: const EdgeInsets.only(bottom: 5.0),
                       child: SvgPicture.asset(
-                        'assets/tabIcons/ic_doctor.svg',
+                        'assets/tabIcons/ic_supplements.svg',
                         color: state.screen.index == 1
+                            ? Theme.of(context).primaryColor
+                            : Colors.grey,
+                        height: iconSize,
+                        width: iconSize,
+                      ),
+                    ),
+                    label: 'Wellness'),
+                BottomNavigationBarItem(
+                    icon: Padding(
+                      padding: const EdgeInsets.only(bottom: 5.0),
+                      child: SvgPicture.asset(
+                        'assets/tabIcons/ic_doctor.svg',
+                        color: state.screen.index == 2
                             ? Theme.of(context).primaryColor
                             : Colors.grey,
                         height: iconSize,
@@ -119,7 +139,7 @@ class Dashboard extends StatelessWidget {
                       padding: const EdgeInsets.only(bottom: 5.0),
                       child: SvgPicture.asset(
                         'assets/tabIcons/ic_profile.svg',
-                        color: state.screen.index == 2
+                        color: state.screen.index == 3
                             ? Theme.of(context).primaryColor
                             : Colors.grey,
                         height: iconSize,

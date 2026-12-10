@@ -2,6 +2,7 @@ import 'package:blood_synergy_app/helpers/AppPreference.dart';
 import 'package:blood_synergy_app/helpers/ai_consent.dart';
 import 'package:blood_synergy_app/views/chatbot/chatbot_screen.dart';
 import 'package:blood_synergy_app/views/screens/sources_citations_screen.dart';
+import 'package:blood_synergy_app/views/screens/Supplement/supplements_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -52,29 +53,11 @@ void main() {
     expect(find.text('Sources & Citations'), findsWidgets);
   });
 
-  testWidgets('iPad: Wellness header renders', (tester) async {
-    // SupplementsScreen needs BlocProviders for data; header alone is enough smoke.
-    // Pump a lightweight replica of the header constraints.
-    await pumpOnIpad(
-      tester,
-      Scaffold(
-        body: Column(
-          children: [
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.all(24),
-              color: const Color.fromRGBO(207, 27, 33, 1),
-              child: const Text(
-                'Explore Wellness Patterns',
-                style: TextStyle(color: Colors.white, fontSize: 20),
-              ),
-            ),
-            const Expanded(child: Center(child: Text('grid'))),
-          ],
-        ),
-      ),
-    );
+  testWidgets('iPad: Wellness links render without overflow', (tester) async {
+    await pumpOnIpad(tester, const SupplementsScreen());
     expect(tester.takeException(), isNull);
-    expect(find.text('Explore Wellness Patterns'), findsOneWidget);
+    expect(find.text('Wellness'), findsOneWidget);
+    expect(find.text('Learn about blood labs'), findsOneWidget);
+    expect(find.text('Explore supplement options'), findsOneWidget);
   });
 }
